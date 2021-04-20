@@ -1,14 +1,17 @@
-= Motivation
+== Motivation
 
 * In order to be able to develop our App efficiently we need proper modularization (on file level for such project size);
 * In order to maintain testability we need to separate domain logic from infrastructure;
 * In order to keep fun on development we will allow as much common-sense decision freedom and reduce the rules to the absolute minimum;
 
-= Background
-Most appropriate architecture will be link:https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html[The Clean Architecture] with several simplification and adaptions according to the project goals and size.    
-You can check link:https://www.raywenderlich.com/3595916-clean-architecture-tutorial-for-android-getting-started[Clean Architecture Tutorial for Android] for further inspiration.
+== Background
 
-= Layers
+Most appropriate architecture will be link:https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html[The Clean Architecture] with several simplification and adaptions according to the project goals and size.    
+
+TIP: You can check link:https://www.raywenderlich.com/3595916-clean-architecture-tutorial-for-android-getting-started[Clean Architecture Tutorial for Android] for further inspiration.
+
+== Layers
+
 Original Clean Architecture defines several layers, but for this project we will reduce them to the following:
 
 Domain Layer:: 
@@ -24,4 +27,11 @@ Data Layer::
   * It SHALL exchange data with Domain Layer and SHOULD NOT have direct communication with UI Layer.
 
 
+=== Logical View
+
+The following diagram shows how components (designated by main classes) SHOULD be bound to the Layers (designated by package aliases).
+
+[.right.text-center]
+.Architecture Layers - Logical View
+image::diagrams/BopItLayers.vpd.png[]
 
