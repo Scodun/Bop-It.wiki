@@ -3,9 +3,9 @@
 Adding a new Minigame is simple. To create and add a new Minigame you must create a Minigame class and register it in the GameEngine.
 
 ## Minigame class
-Create a Class it must extend `Fragment` and implement the `MiniGame` interface.
+Create a Class. It must extend `Fragment` and implement the `MiniGame` interface.
 
-For the minigame to communicate with the Engine and GameActivity you must implement the setGameListener like:
+For the minigame to communicate with the Engine and GameActivity you must implement the setGameListener:
 
 ```java
     @Override
@@ -14,7 +14,7 @@ For the minigame to communicate with the Engine and GameActivity you must implem
     }
 ```
 
-To access views like in an Activity you must use the findViewById in the onViewCreated like:
+To access views like in an Activity you must use the findViewById in the onViewCreated:
 
 ```java
     @Override
