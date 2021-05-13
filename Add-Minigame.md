@@ -66,3 +66,11 @@ After creating the Minigame Class. You must add it to the minigame Array in the 
     };
 
 ```
+
+## MiniGameType annotation
+You can customize your Minigame default rules using annotation MiniGameType
+e.g.
+```java
+@MiniGameType(name = "Weird Texts", enableByDefault = false)
+public class WeirdTextButtonMiniGame extends ButtonMiniGameFragment {
+```
