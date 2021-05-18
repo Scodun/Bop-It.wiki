@@ -31,7 +31,7 @@ public class SimpleTextButtonMiniGame extends ButtonMiniGameFragment {
 
 Create a model Class that extends `SensorMiniGameModel`
 e.g.
-```
+```java
 public class MyMiniGameModel extends SensorMiniGameModel {
 
     public static final int SENSOR_TYPE = Sensor.TYPE_; // TODO select target sensor type
@@ -51,7 +51,7 @@ public class MyMiniGameModel extends SensorMiniGameModel {
 
 Create UI Class that extends `SensorMiniGameFragment`
 e.g.
-```
+```java
 @RequireSensor(CoverLightSensorMiniGameModel.SENSOR_/* TODO sensor type must match the model! */)
 public class MySensorMiniGame extends SensorMiniGameFragment<MyMiniGameModel> {
 
