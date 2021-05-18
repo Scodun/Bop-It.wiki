@@ -27,9 +27,50 @@ public class SimpleTextButtonMiniGame extends ButtonMiniGameFragment {
 }
 ```
 
+## Sensor Based Minigame class
+
+Create a model Class that extends `SensorMiniGameModel`
+e.g.
+```
+public class MyMiniGameModel extends SensorMiniGameModel {
+
+    public static final int SENSOR_TYPE = Sensor.TYPE_; // TODO select target sensor type
+
+    public CoverLightSensorMiniGameModel() {
+        super(new SensorResponseModel(SENSOR_TYPE, /* TODO insert expected values here if necessary ... */));
+    }
+
+    @Override
+    protected boolean checkResponse(SensorResponseModel response) {
+        // TODO implement response values check and return true if response is in expected scope
+        return false;
+    }
+}
+
+```
+
+Create UI Class that extends `SensorMiniGameFragment`
+e.g.
+```
+@RequireSensor(CoverLightSensorMiniGameModel.SENSOR_/* TODO sensor type must match the model! */)
+public class MySensorMiniGame extends SensorMiniGameFragment<MyMiniGameModel> {
+
+    public MySensorMiniGame() {
+        super(new MyMiniGameModel());
+    }
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        // TODO implement UI code here
+    }
+}
+
+```
 
 ## General Minigame class
 Create a Class. It must extend `Fragment` and implement the `MiniGame` interface.
+It can be done by extending general purpose `MiniGameFragment` or by implementing the `MiniGame` interface directly.
 
 For the minigame to communicate with the Engine and GameActivity you must implement the setGameListener:
 
