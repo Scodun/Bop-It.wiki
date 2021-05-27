@@ -57,6 +57,22 @@ private void sendOnlinePlayers() {
 }
 ```
 
+
+### To send data from client to Host you only have to change the EndpointId to hostEndpointId like:
+
+```java
+private void sendToHost() {
+	Gson gson = new Gson();
+
+	//Create new bytes Payload with new NearbyPayload, type 999 and null as data
+	Payload bytesPayload = Payload.fromBytes(gson.toJson(new NearbyPayload(999, null)).getBytes());
+	//Get Connection Client and send Payload to Host
+	Nearby.getConnectionsClient(context).sendPayload(hostEndpointId, bytesPayload);
+}
+```
+
+
+
 ### Example, recieving Data from Host/Client, only a new case is needed to handle new PayloadType:
 ```java
 private final PayloadCallback mPayloadCallback = new PayloadCallback() {
