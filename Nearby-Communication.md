@@ -35,6 +35,8 @@ Payload Types:
 4... Minigame Completed(toHost)		//Send By Client who has to play,Recieved by Host, Payload: User, Win/Lost, Score
 5... Minigame Completed(toClients)	//Send By Host, Recieved by All Client, Payload: User, Win/Lost, Score
 6... Game End 				//Send By Host, Recieved by All Clients, when all Users lost except one,  Payload: ArrayList<Users>
+7... Ready Question                     //Sent By Host, Received by all Clients
+8... Ready Answer                       //Sent By Client, who is ready to start the game, Received by Host: Payload: true/false
 ```
 
 
